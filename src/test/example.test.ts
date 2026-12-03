@@ -12,9 +12,9 @@ describe("milk model defaults", () => {
     expect(august.effective_price).toBeCloseTo(35.33, 10);
     expect(calculations.total_volume_kg).toBeCloseTo(35_960_568.157, 3);
     expect(calculations.revenue_milk_total).toBeCloseTo(1_359_646_377.02, 2);
-    expect(calculations.cost_milk_total).toBeCloseTo(1_476_388_096.11, 2);
+    expect(calculations.cost_milk_total).toBeCloseTo(1_316_965_907.33, 2);
     expect(calculations.revenue_milk_total - calculations.cost_milk_total).toBeCloseTo(
-      -116_741_719.09,
+      42_680_469.69,
       2,
     );
   });

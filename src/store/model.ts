@@ -141,7 +141,7 @@ const DEFAULT_STATE = {
   fat_premium_per_pct_q4: 5.5,
   fat_premium_override_m: [...DEFAULT_FAT_PREMIUM_OVERRIDE],
   cost_milk_2025: 38.55,
-  cost_milk_coeff: 1.065,
+  cost_milk_coeff: 0.95,
   meat: structuredClone(DEFAULT_MEAT),
   revenue_meat_coeff: 1.05,
   cost_meat_coeff: 1.065,
