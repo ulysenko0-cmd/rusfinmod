@@ -14,7 +14,7 @@ export function MilkTab() {
       {/* KPI */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <KpiCard title="Годовой объём молока" value={fmtKg(c.total_volume_kg) + " кг"} icon={<Calendar size={26}/>} accent="milk"/>
-        <KpiCard title="Выручка молока" value={fmtMln(c.revenue_milk_total)} subtitle={`в т.ч. надбавка за жир: ${fmtMln(c.fat_premium_total)}`} icon={<Coins size={26}/>} accent="milk"/>
+        <KpiCard title="Выручка молока" value={fmtMln(c.revenue_milk_total)} subtitle={`В т.ч. надбавки к цене: ${fmtMln(c.fat_premium_total)}`} icon={<Coins size={26}/>} accent="milk"/>
         <KpiCard title="СС молока 2026 (всего)" value={fmtMln(c.cost_milk_total)} subtitle={`${fmtPerKg(c.cost_milk_2026)} ₽/кг × ${fmtKg(c.total_volume_kg)} кг`} icon={<Milk size={26}/>} accent="milk"/>
       </div>
 
