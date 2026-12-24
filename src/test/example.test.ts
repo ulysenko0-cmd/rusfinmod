@@ -10,11 +10,11 @@ describe("milk model defaults", () => {
     expect(august.fat).toBe(3.765);
     expect(august.fat_premium).toBeCloseTo(0.33, 10);
     expect(august.effective_price).toBeCloseTo(35.33, 10);
-    expect(calculations.total_volume_kg).toBeCloseTo(36_054_954.157, 3);
-    expect(calculations.revenue_milk_total).toBeCloseTo(1_364_825_003.66, 2);
-    expect(calculations.cost_milk_total).toBeCloseTo(1_320_422_558.61, 2);
+    expect(calculations.total_volume_kg).toBeCloseTo(36_352_554.157, 3);
+    expect(calculations.revenue_milk_total).toBeCloseTo(1_376_788_523.66, 2);
+    expect(calculations.cost_milk_total).toBeCloseTo(1_331_321_414.61, 2);
     expect(calculations.revenue_milk_total - calculations.cost_milk_total).toBeCloseTo(
-      44_402_445.05,
+      45_467_109.05,
       2,
     );
   });
@@ -36,7 +36,7 @@ describe("milk model defaults", () => {
     expect(october.fat_premium).toBeCloseTo(2.3757551168, 10);
     expect(october.effective_price).toBeCloseTo(38.3757551168, 10);
     expect(october.revenue_milk).toBeCloseTo(113_323_604.86, 2);
-    expect(calculations.total_volume_kg).toBeCloseTo(36_054_954.157, 3);
+    expect(calculations.total_volume_kg).toBeCloseTo(36_352_554.157, 3);
 
     expect(november.price).toBe(36);
     expect(november.fat).toBe(3.9);
@@ -45,6 +45,8 @@ describe("milk model defaults", () => {
     expect(november.daily).toBeCloseTo(99_546.20, 6);
     expect(november.volume).toBeCloseTo(2_986_386, 2);
     expect(november.revenue_milk).toBeCloseTo(117_185_786.64, 2);
+    expect(december.daily).toBeCloseTo(106_000, 6);
+    expect(december.volume).toBeCloseTo(3_286_000, 2);
     expect(december.price).toBe(38);
     expect(december.effective_price).toBeCloseTo(40.20, 8);
     expect(december.fat).toBe(4);
