@@ -8,28 +8,19 @@ export function CompareTab() {
   const f = s.fact_2025;
 
   const rows = [
-    { name: "Объём молока, кг", a: f.volume_kg, b: c.total_volume_kg },
-    { name: "Выручка молока, ₽", a: 1_582_915_234, b: c.revenue_milk_total },
-    { name: "Выручка мяса (всего), ₽", a: f.revenue_meat_total, b: c.revenue_meat_total },
+    { name: "Реализация молока, кг", a: f.volume_kg, b: c.total_volume_kg },
+    { name: "Выручка молока, ₽", a: f.revenue_milk_total, b: c.revenue_milk_total },
+    { name: "Выручка мяса (всего), ₽", a: c.fact_2025_revenue_meat_total, b: c.revenue_meat_total },
     { name: "Субсидии, ₽", a: f.subsidies, b: s.subsidies_2026_total },
     { name: "Прочие доходы, ₽", a: f.other_revenue, b: c.other_revenue_total },
-    { name: "СС молока (всего), ₽", a: f.cost_milk * f.volume_kg, b: c.cost_milk_total },
+    { name: "СС реализованного молока, ₽", a: f.cost_milk_total, b: c.cost_milk_total },
     { name: "СС мяса (всего), ₽", a: f.cost_meat_total, b: c.cost_meat_total },
     { name: "Прочие + общехозяйственные расходы, ₽", a: f.other_costs_total, b: c.total_other_costs_money },
-    { name: "Результат производства, ₽", a: f.result_production, b: c.result_production, bold: true },
+    { name: "Результат производства, ₽", a: c.fact_2025_result_production, b: c.result_production, bold: true },
   ];
 
-  // Мясо по 6 категориям — выручка 2025 факт (из листа «мясо 25-26»)
-  const meat2025Map: Record<string, number> = {
-    krs_slaughter: 9_852_315.66,
-    rm_slaughter:  7_444_567.20,
-    krs_live:      93_168_138.23,
-    rm_live:       10_287_373.64,
-    bulls:         17_532_940.91,
-    heifers:       103_018_181.83, // Племенной скот: нетели 51 372 727 + КРС 51 645 454
-  };
-
   const sumFactors = c.factors.reduce((a, x) => a + x.value, 0);
+  const meatRevenueChange = c.revenue_meat_total - c.fact_2025_revenue_meat_total;
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -64,7 +55,7 @@ export function CompareTab() {
         </div>
       </Section>
 
-      <Section title="Мясо по 6 категориям — выручка 2025 vs 2026" accent="compare">
+      <Section title="Выручка мяса по шести категориям за 2025 и 2026 годы" accent="compare">
         <table className="w-full text-sm">
           <thead className="text-xs uppercase tracking-wider text-muted-foreground">
             <tr className="border-b">
@@ -76,17 +67,23 @@ export function CompareTab() {
           </thead>
           <tbody className="num">
             {c.meatRows.map((m) => {
-              const a = meat2025Map[m.key] ?? 0;
+              const a = f.revenue_meat_by_category[m.key];
               const d = m.revenue - a;
               return (
                 <tr key={m.key} className="border-b border-border/50">
-                  <td className="py-2">{m.name}</td>
+                  <td className="py-2">{m.key === "heifers" ? "Племпродажа (нетели и КРС вместе в 2025 году)" : m.name}</td>
                   <td className="py-2 text-right">{fmtRub(a)}</td>
                   <td className="py-2 text-right">{fmtRub(m.revenue)}</td>
                   <td className={"py-2 text-right " + signClass(d)}>{fmtRub(d)}</td>
                 </tr>
               );
             })}
+            <tr className="border-t-2 border-foreground/30 font-bold">
+              <td className="py-3">Итого</td>
+              <td className="py-3 text-right">{fmtRub(c.fact_2025_revenue_meat_total)}</td>
+              <td className="py-3 text-right">{fmtRub(c.revenue_meat_total)}</td>
+              <td className={"py-3 text-right " + signClass(meatRevenueChange)}>{fmtRub(meatRevenueChange)}</td>
+            </tr>
           </tbody>
         </table>
       </Section>

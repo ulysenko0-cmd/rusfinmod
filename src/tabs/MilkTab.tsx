@@ -52,9 +52,9 @@ export function MilkTab() {
                       <NumberField value={s.fat_m[i]} onChange={(x) => s.setFat(i, x)} step={0.1} suffix="%"/>
                     </td>
                     <td className="py-1.5 text-right text-emerald-600 font-medium">
-                      {mc.fat_premium > 0 ? `+${mc.fat_premium.toFixed(2)}` : "—"}
+                      {mc.fat_premium > 0 ? `+${fmtPerKg(mc.fat_premium)}` : "—"}
                     </td>
-                    <td className="py-1.5 text-right font-semibold">{mc.effective_price.toFixed(2)}</td>
+                    <td className="py-1.5 text-right font-semibold">{fmtPerKg(mc.effective_price)}</td>
                     <td className="py-1.5 px-2">
                       <NumberField value={s.daily_volume_m[i]} onChange={(x) => s.setDailyVolume(i, x)} step={100} suffix="кг"/>
                     </td>
@@ -68,11 +68,14 @@ export function MilkTab() {
               })}
               <tr className="border-t-2 border-foreground/30 font-bold bg-tab-milk-soft/40">
                 <td className="py-3" colSpan={3}>ИТОГО за год</td>
-                <td className="py-3 text-right text-emerald-600">+{fmtRub(c.fat_premium_total)}</td>
-                <td className="py-3 text-right" colSpan={4}>{fmtKg(c.total_volume_kg)} кг</td>
+                <td className="py-3 text-right text-emerald-600">{c.total_volume_kg > 0 ? fmtPerKg(c.fat_premium_total / c.total_volume_kg) : "—"}</td>
+                <td className="py-3 text-right">{c.total_volume_kg > 0 ? fmtPerKg(c.avg_milk_price) : "—"}</td>
+                <td className="py-3 text-right">{fmtKg(c.total_volume_kg / DAYS_IN_MONTH.reduce((sum, days) => sum + days, 0))}</td>
+                <td className="py-3 text-right">{DAYS_IN_MONTH.reduce((sum, days) => sum + days, 0)}</td>
+                <td className="py-3 text-right">{fmtKg(c.total_volume_kg)}</td>
                 <td className="py-3 text-right">{fmtRub(c.revenue_milk_total)}</td>
                 <td className="py-3 text-right">{fmtRub(c.cost_milk_total)}</td>
-                <td className={`py-3 text-right ${c.revenue_milk_total - c.cost_milk_total >= 0 ? "text-emerald-600" : "text-rose-600"}`}>{fmtRub(c.revenue_milk_total - c.cost_milk_total)}</td>
+                <td className={`py-3 text-right ${c.result_milk >= 0 ? "text-emerald-600" : "text-rose-600"}`}>{fmtRub(c.result_milk)}</td>
               </tr>
             </tbody>
           </table>

@@ -52,4 +52,31 @@ describe("milk model defaults", () => {
     expect(december.fat).toBe(4);
     expect(december.fat_premium).toBeCloseTo((4 - 3.6) * 5.5, 8);
   });
+
+  it.each([
+    ["with the approved assumptions", {}],
+    ["with no milk sales", { daily_volume_m: Array(12).fill(0) }],
+  ] as const)("reconciles annual and monthly results %s", (_, overrides) => {
+    const state = { ...useModel.getState(), ...overrides };
+    const result = calculate(state);
+    const totalIncome = result.revenue_milk_total + result.revenue_meat_total + state.subsidies_2026_total + result.other_revenue_total;
+    const totalCosts = result.cost_milk_total + result.cost_meat_total + result.total_other_costs_money;
+    const sumMonths = result.monthly.reduce((sum, month) => sum + month.result, 0);
+
+    expect(result.result_milk).toBeCloseTo(result.revenue_milk_total - result.cost_milk_total, 2);
+    expect(result.result_production).toBeCloseTo(totalIncome - totalCosts, 2);
+    expect(sumMonths).toBeCloseTo(result.result_production, 2);
+    expect(result.result_after_invest).toBeCloseTo(sumMonths - result.total_investments, 2);
+    expect(result.factors.reduce((sum, factor) => sum + factor.value, 0)).toBeCloseTo(sumMonths, 2);
+  });
+
+  it("calculates the comparison base from 2025 sales revenue and cost", () => {
+    const state = useModel.getState();
+    const result = calculate(state);
+    expect(state.fact_2025.revenue_milk_total).toBe(1_582_849_616.30);
+    expect(state.fact_2025.cost_milk_total).toBe(1_370_725_180.73);
+    expect(result.fact_2025_revenue_meat_total).toBeCloseTo(241_303_517.47, 2);
+    expect(result.fact_2025_result_production).toBeCloseTo(214_164_784.91, 2);
+    expect(result.factors[0].value).toBe(result.fact_2025_result_production);
+  });
 });
